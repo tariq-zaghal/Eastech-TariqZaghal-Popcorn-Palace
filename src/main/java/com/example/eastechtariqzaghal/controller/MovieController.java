@@ -3,6 +3,7 @@ package com.example.eastechtariqzaghal.controller;
 import com.example.eastechtariqzaghal.dto.MovieRequest;
 import com.example.eastechtariqzaghal.dto.MovieResponse;
 import com.example.eastechtariqzaghal.service.MovieService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,14 +23,14 @@ public class MovieController {
     }
 
     @PostMapping
-    public ResponseEntity<MovieResponse> addMovie(@RequestBody MovieRequest request) {
+    public ResponseEntity<MovieResponse> addMovie(@Valid @RequestBody MovieRequest request) {
         return ResponseEntity.ok(movieService.addMovie(request));
     }
 
     @PostMapping("/update/{movieTitle}")
     public ResponseEntity<Void> updateMovie(
             @PathVariable String movieTitle,
-            @RequestBody MovieRequest request) {
+            @Valid @RequestBody MovieRequest request) {
         movieService.updateMovie(movieTitle, request);
         return ResponseEntity.ok().build();
     }

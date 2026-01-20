@@ -3,6 +3,7 @@ package com.example.eastechtariqzaghal.controller;
 import com.example.eastechtariqzaghal.dto.BookingRequest;
 import com.example.eastechtariqzaghal.dto.BookingResponse;
 import com.example.eastechtariqzaghal.service.BookingService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,7 +19,7 @@ public class BookingController {
     private final BookingService bookingService;
 
     @PostMapping
-    public ResponseEntity<BookingResponse> bookTicket(@RequestBody BookingRequest request) {
+    public ResponseEntity<BookingResponse> bookTicket(@Valid @RequestBody BookingRequest request) {
         return ResponseEntity.ok(bookingService.bookTicket(request));
     }
 }
